@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#app {
+  width: 900px;
+  height: 500px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* START */
+#startScreen {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  font-size: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* SCENE */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.scene.active {
+  display: block;
+}
+
+.full {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* SCENE 1 */
+#bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#duck {
+  position: absolute;
+  bottom: 90px;
+  left: 150px;
+  width: 260px;
+  animation: duckRun 5s linear infinite alternate;
+  z-index: 2;
+}
+
+#dog {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 300px;
+  animation: dogRun 5s linear infinite alternate;
+  z-index: 1;
+}
+
+@keyframes duckRun {
+  from { left: 150px; transform: scaleX(1); }
+  to { left: 600px; transform: scaleX(-1); }
+}
+
+@keyframes dogRun {
+  from { left: -50px; transform: scaleX(1); }
+  to { left: 480px; transform: scaleX(-1); }
+}
+
+.hint {
+  position: absolute;
+  bottom: 15px;
+  width: 100%;
+  text-align: center;
+  opacity: 0.6;
+}
+
+/* DIALOG */
+#dialog {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.9);
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 18px;
+  white-space: pre-line;
+  opacity: 0;
+}
+
+/* OVERLAY */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  backdrop-filter: blur(4px);
+}
+
+#overlay.active {
+  display: block;
+}
+
+#overlayText {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+#butterfly {
+  position: absolute;
+  width: 90px;
+  top: 220px;
+  left: -120px;
+  cursor: pointer;
+  animation: fly 4s linear infinite;
+}
+
+@keyframes fly {
+  from { left: -120px; }
+  to { left: 920px; }
+}
+
+/* FIREWORK */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: gold;
+  border-radius: 50%;
+  animation: boom 1s ease-out forwards;
+}
+
+@keyframes boom {
+  to {
+    transform: scale(25);
+    opacity: 0;
+  }
+}

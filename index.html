@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Món quà nhỏ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- START -->
+  <div id="startScreen">Chạm để bắt đầu</div>
+
+  <!-- SCENE 1 -->
+  <div id="scene1" class="scene">
+    <img id="bg" src="images/flowers_bg.png">
+    <img id="duck" src="images/duck.png">
+    <img id="dog" src="images/dog.png">
+    <div class="hint">chạm bất kỳ đâu để tiếp tục</div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div id="scene2" class="scene">
+    <img src="images/scene2.png" class="full">
+    <div id="dialog"></div>
+  </div>
+
+  <!-- OVERLAY -->
+  <div id="overlay">
+    <div id="overlayText">
+      ôi trời, tưởng gì,<br>
+      cậu hỏi bạn bướm xem có thứ cậu muốn k
+    </div>
+    <img id="butterfly" src="images/butterfly.png">
+  </div>
+
+  <!-- END -->
+  <div id="sceneEnd" class="scene">
+    <img src="images/certificate.png" class="full">
+    <div id="fireworks"></div>
+  </div>
+
+</div>
+
+<audio id="bgmSoft" src="sounds/bgm_soft.mp3" loop></audio>
+<audio id="bgmFun" src="sounds/bgm_fun.mp3" loop></audio>
+<audio id="typing" src="sounds/typing.mp3"></audio>
+<audio id="clap" src="sounds/clap.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
